@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三年級第1冊第1課 藥到病除 - 超級防衛隊特訓測驗</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#0a0e17',
+                            panel: '#121826',
+                            border: '#1f293d',
+                            accent: '#00f0ff',
+                            neon: '#39ff14',
+                            warning: '#ff2a6d',
+                            gold: '#ffd700'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0e17;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+                linear-gradient(to bottom, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.98)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.02) 2px, rgba(0, 240, 255, 0.02) 4px);
+            color: #e2e8f0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .neon-border {
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .cyber-btn {
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        }
+
+        .cyber-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+
+        .cyber-card {
+            background: rgba(18, 24, 38, 0.9);
+            backdrop-filter: blur(12px);
+            clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+        }
+
+        /* Large Accessible Touch Targets for Fill-in-Blank & Options */
+        .big-choice-btn {
+            font-size: 1.25rem; /* 20px */
+            line-height: 1.75rem;
+            padding: 1rem 1.25rem;
+            min-height: 3.8rem;
+            border-width: 2px;
+        }
+
+        @media (min-width: 640px) {
+            .big-choice-btn {
+                font-size: 1.5rem; /* 24px */
+                padding: 1.25rem 1.75rem;
+                min-height: 4.5rem;
+            }
+        }
+
+        .speak-btn {
+            transition: all 0.15s ease;
+        }
+        .speak-btn:hover {
+            transform: scale(1.1);
+            color: #00f0ff;
+        }
+        .speaking-active {
+            animation: pulse-ring 1s infinite;
+            color: #39ff14 !important;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0e17; }
+        ::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 3px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans antialiased text-slate-200">
+
+    <!-- Top Dashboard Header -->
+    <header class="bg-cyber-panel/90 border-b border-cyber-border sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Brand -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyber-accent flex items-center justify-center text-cyber-accent text-xl shadow-[0_0_12px_rgba(0,240,255,0.3)]">
+                    <i class="fa-solid fa-capsules"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg md:text-xl tracking-wider text-white flex items-center gap-2">
+                        藥到病除 <span class="text-xs px-2 py-0.5 rounded bg-cyan-950 text-cyber-accent border border-cyber-accent font-tech">V4.0 AUDIO</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">三年級第1冊第1課 藥到病除</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats & TTS Toggle -->
+            <div class="flex items-center space-x-3 md:space-x-4">
+                <!-- Auto-Speech Toggle -->
+                <button id="auto-tts-btn" onclick="toggleAutoTTS()" title="自動朗讀題目" class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-900 border border-slate-700 text-xs text-slate-300 hover:border-cyber-accent">
+                    <i id="auto-tts-icon" class="fa-solid fa-robot text-cyber-accent"></i>
+                    <span class="hidden sm:inline">自動語音:</span>
+                    <span id="auto-tts-status" class="font-bold text-cyber-neon">開啟</span>
+                </button>
+
+                <!-- High Score -->
+                <div class="flex items-center space-x-2 bg-slate-900/90 px-3 py-1.5 rounded-md border border-slate-700">
+                    <i class="fa-solid fa-trophy text-cyber-gold text-sm"></i>
+                    <span class="text-xs text-slate-400 hidden sm:inline">最高:</span>
+                    <span id="high-score" class="font-tech text-cyber-gold font-bold text-base">0</span>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button id="sound-btn" onclick="toggleSound()" class="w-9 h-9 rounded-md bg-slate-800 border border-slate-600 hover:border-cyber-accent flex items-center justify-center text-slate-300 hover:text-cyber-accent transition">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-6 w-full flex-grow flex flex-col justify-center">
+
+        <!-- 1. START / MODE SELECTION SCREEN -->
+        <div id="start-screen" class="cyber-card p-6 md:p-10 border border-cyber-border neon-border text-center my-auto">
+            <div class="inline-block p-4 rounded-full bg-cyan-950/60 border border-cyber-accent/40 mb-3">
+                <i class="fa-solid fa-gamepad text-5xl text-cyber-accent"></i>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-white mb-2 tracking-wide">三年級第1冊第1課 藥到病除</h2>
+            <p class="text-slate-300 max-w-lg mx-auto mb-6 text-sm md:text-base">
+                設有全新語音朗讀功能！共 120 題（選擇題、填空題、是非題各 40 題），點擊喇叭即可聽讀題目和選項！
+            </p>
+
+            <!-- Mode Selection Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8 text-left">
+                <!-- Mode 1: MC -->
+                <div onclick="selectGameMode('MC')" class="mode-card cursor-pointer bg-slate-900/90 hover:bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-cyber-accent transition group flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-500/40 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg group-hover:text-cyber-accent">多項選擇題 (40題庫)</h3>
+                        <p class="text-xs text-slate-400">從四個選項中選出唯一正確答案</p>
+                    </div>
+                </div>
+
+                <!-- Mode 2: Fill in the Blank -->
+                <div onclick="selectGameMode('FITB')" class="mode-card cursor-pointer bg-slate-900/90 hover:bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-cyber-accent transition group flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-lg bg-purple-500/20 text-purple-400 border border-purple-500/40 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-font"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg group-hover:text-cyber-accent">選詞填空題 (40題庫)</h3>
+                        <p class="text-xs text-slate-400">超大按鈕！點擊詞語完成句子</p>
+                    </div>
+                </div>
+
+                <!-- Mode 3: True or False -->
+                <div onclick="selectGameMode('TF')" class="mode-card cursor-pointer bg-slate-900/90 hover:bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-cyber-accent transition group flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-lg group-hover:text-cyber-accent">是非判斷題 (40題庫)</h3>
+                        <p class="text-xs text-slate-400">快速判斷句子是「✓」還是「✗」</p>
+                    </div>
+                </div>
+
+                <!-- Mode 4: Mixed Challenge -->
+                <div onclick="selectGameMode('MIXED')" class="mode-card cursor-pointer bg-slate-900/90 hover:bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-cyber-gold transition group flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-lg bg-amber-500/20 text-cyber-gold border border-amber-500/40 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-cyber-gold text-lg">綜合大挑戰 (120題庫)</h3>
+                        <p class="text-xs text-slate-400">混合所有題型，極限訓練！</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Start All Button -->
+            <button onclick="selectGameMode('MIXED')" class="cyber-btn w-full sm:w-auto px-10 py-4 bg-cyber-accent hover:bg-cyan-300 text-slate-950 font-black text-lg flex items-center justify-center gap-2 mx-auto">
+                <i class="fa-solid fa-play"></i> 開始綜合特訓 (10題)
+            </button>
+        </div>
+
+        <!-- 2. ACTIVE QUIZ GAME SCREEN -->
+        <div id="quiz-screen" class="hidden flex-col gap-5">
+
+            <!-- Progress Header -->
+            <div class="cyber-card p-4 border border-cyber-border flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="w-full md:w-auto flex items-center justify-between md:justify-start space-x-4">
+                    <span id="mode-badge" class="px-3 py-1 rounded text-xs font-bold uppercase tracking-wider bg-blue-950 text-cyber-accent border border-cyber-accent/40">
+                        MODE
+                    </span>
+                    <span class="text-xs text-slate-400 font-tech">
+                        第 <span id="current-index" class="text-cyber-accent text-lg font-bold">1</span> / <span id="total-questions">10</span> 題
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full md:w-1/2 flex items-center space-x-3">
+                    <i class="fa-solid fa-fire-flame-curved text-amber-500 text-sm"></i>
+                    <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border border-slate-700">
+                        <div id="progress-bar" class="bg-gradient-to-r from-cyan-500 to-cyber-neon h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <span id="score-text" class="font-tech text-cyber-gold font-bold text-lg min-w-[60px] text-right">0 PTS</span>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="cyber-card p-6 md:p-8 border border-cyber-border neon-border relative overflow-hidden">
+                <!-- Question Header with Audio Button -->
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div id="question-category" class="text-xs font-bold text-cyber-accent tracking-widest uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-circle-dot text-[10px]"></i> 題目
+                    </div>
+                    <!-- Question Speaker Button -->
+                    <button id="speak-question-btn" onclick="speakCurrentQuestion()" class="speak-btn px-3 py-1.5 rounded-lg bg-cyan-950 border border-cyber-accent text-cyber-accent text-sm font-bold flex items-center gap-2 shadow-[0_0_10px_rgba(0,240,255,0.2)]">
+                        <i class="fa-solid fa-volume-high"></i> 讀題目
+                    </button>
+                </div>
+
+                <!-- Question Text -->
+                <h3 id="question-text" class="text-xl md:text-2xl font-bold text-white mb-6 leading-relaxed">
+                    載入題目中...
+                </h3>
+
+                <!-- Dynamic Answer Options Container -->
+                <div id="answer-container" class="space-y-4">
+                    <!-- Dynamically generated buttons with individual speaker icons -->
+                </div>
+
+                <!-- Word Bank Container (For Fill In Blank) -->
+                <div id="word-bank-container" class="hidden mt-6 pt-5 border-t border-slate-800">
+                    <div class="text-sm font-bold text-cyber-accent mb-3 flex items-center justify-between">
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-box-archive"></i> 點擊下方詞語填入空格：</span>
+                    </div>
+                    <!-- BIGGER & ACCESSIBLE CHOICE CHIPS -->
+                    <div id="word-bank-words" class="flex flex-wrap gap-3">
+                        <!-- Big choices injected here -->
+                    </div>
+                </div>
+
+                <!-- Instant Feedback Banner -->
+                <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl border transition-all duration-300">
+                    <div class="flex items-start space-x-3">
+                        <div id="feedback-icon" class="text-2xl mt-0.5"></div>
+                        <div class="flex-grow">
+                            <h4 id="feedback-title" class="font-bold text-base mb-1"></h4>
+                            <p id="feedback-detail" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
+                        </div>
+                        <button onclick="speakText(document.getElementById('feedback-detail').innerText)" class="speak-btn text-slate-400 hover:text-white p-1">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submit / Next Actions -->
+                <div class="mt-8 flex justify-end">
+                    <button id="submit-btn" onclick="checkAnswer()" class="cyber-btn px-8 py-3.5 bg-cyber-accent hover:bg-cyan-300 text-slate-950 font-black text-lg flex items-center gap-2">
+                        確認答案 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="cyber-btn hidden px-8 py-3.5 bg-cyber-neon hover:bg-green-400 text-slate-950 font-black text-lg flex items-center gap-2">
+                        下一題 <i class="fa-solid fa-forward"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. RESULTS SCREEN - SHOWS ONLY WRONG QUESTIONS -->
+        <div id="result-screen" class="hidden cyber-card p-6 md:p-10 border border-cyber-border neon-border text-center my-auto">
+            
+            <div id="perfect-badge-container" class="hidden">
+                <i class="fa-solid fa-award text-7xl text-cyber-gold animate-bounce mb-3"></i>
+                <h2 class="text-3xl font-black text-white mb-2">太棒了！100% 全對滿分！</h2>
+                <p class="text-cyber-neon font-bold text-lg mb-6">你已經完全掌握《三年級第1冊第1課 藥到病除》的所有知識點！</p>
+            </div>
+
+            <div id="mistake-badge-container" class="hidden">
+                <i class="fa-solid fa-shield-cat text-6xl text-cyber-accent mb-3"></i>
+                <h2 class="text-2xl md:text-3xl font-black text-white mb-2">特訓完成！錯題檢討</h2>
+                <p class="text-slate-300 text-sm mb-6">重點溫習以下答錯的題目，下次挑戰爭取滿分！</p>
+            </div>
+
+            <!-- Score Cards Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto mb-8">
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <p class="text-xs text-slate-400 mb-1">總得分</p>
+                    <p id="final-score" class="font-tech text-2xl font-bold text-cyber-gold">0</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <p class="text-xs text-slate-400 mb-1">正確率</p>
+                    <p id="final-accuracy" class="font-tech text-2xl font-bold text-cyber-accent">0%</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <p class="text-xs text-slate-400 mb-1">最高連勝</p>
+                    <p id="final-streak" class="font-tech text-2xl font-bold text-amber-400">0</p>
+                </div>
+                <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                    <p class="text-xs text-slate-400 mb-1">答對題數</p>
+                    <p id="final-correct" class="font-tech text-2xl font-bold text-cyber-neon">0/0</p>
+                </div>
+            </div>
+
+            <!-- ONLY SHOW WRONG QUESTIONS CONTAINER -->
+            <div id="wrong-questions-section" class="text-left max-w-2xl mx-auto mb-8 hidden">
+                <h4 class="text-sm font-bold text-red-400 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> 本次答錯的題目（收聽朗讀溫習）：
+                </h4>
+                <div id="wrong-questions-list" class="space-y-4 max-h-80 overflow-y-auto pr-2">
+                    <!-- Only wrong questions populated here -->
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="goHome()" class="cyber-btn w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold border border-slate-600 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-house"></i> 返回模式選單
+                </button>
+                <button onclick="restartQuiz()" class="cyber-btn w-full sm:w-auto px-8 py-3.5 bg-cyber-accent hover:bg-cyan-300 text-slate-950 font-black text-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> 再挑戰一次
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-cyber-panel/60 border-t border-cyber-border/50 py-3 text-center text-xs text-slate-500">
+        <p>《三年級第1冊第1課 藥到病除》廣東話/中文語音特訓系統 &copy; 完整收錄 120 題庫</p>
+    </footer>
+
+    <!-- LOGIC & QUESTION DATABASE (120 QUESTIONS) -->
+    <script>
+        /* ====================================================
+           1. MASTER QUESTION BANK (40 MC + 40 FITB + 40 TF = 120)
+        ==================================================== */
+        const MASTER_QUESTION_BANK = [
+            // ----------------- 一、選擇題（共40題） -----------------
+            { id: 'MC_1', type: 'MC', category: '選擇題 1', question: '生病時，應該怎樣做？（ ）', options: ['A. 自己到藥房買成藥吃', 'B. 請醫生診治', 'C. 吃之前剩下的藥物', 'D. 只睡一覺，讓身體自然康復'], answer: 1, explanation: '正確答案是 B. 請醫生診治。' },
+            { id: 'MC_2', type: 'MC', category: '選擇題 2', question: '以下哪一項是生病時「不應該」做的事情？（ ）', options: ['A. 定時吃藥', 'B. 多休息和多喝水', 'C. 吃在藥房購買的成藥', 'D. 請醫生診治'], answer: 2, explanation: '正確答案是 C. 吃在藥房購買的成藥。' },
+            { id: 'MC_3', type: 'MC', category: '選擇題 3', question: '生病時，除了請醫生診治和定時吃藥外，還應該怎樣做？（ ）', options: ['A. 多休息和多喝水', 'B. 吃剩的藥物', 'C. 胡亂更改藥量', 'D. 停止吃藥'], answer: 0, explanation: '正確答案是 A. 多休息和多喝水。' },
+            { id: 'MC_4', type: 'MC', category: '選擇題 4', question: '看西醫和看中醫有什麼「相同」的地方？（ ）', options: ['A. 都用手把脈', 'B. 都用聽筒檢查', 'C. 會替病人檢查身體', 'D. 使用相同的藥物'], answer: 2, explanation: '正確答案是 C. 會替病人檢查身體。' },
+            { id: 'MC_5', type: 'MC', category: '選擇題 5', question: '看西醫和看中醫有什麼「不同」的地方？（ ）', options: ['A. 都會替病人檢查身體', 'B. 藥物都由醫生處方', 'C. 西醫用聽筒檢查；中醫用手把脈', 'D. 都不會開藥'], answer: 2, explanation: '正確答案是 C. 西醫用聽筒檢查；中醫用手把脈。' },
+            { id: 'MC_6', type: 'MC', category: '選擇題 6', question: '看病時，我們應該怎樣做？（ ）', options: ['A. 不清楚說出病情', 'B. 清楚說出病情和小心聆聽指示', 'C. 不聽醫生的話', 'D. 自己決定藥量'], answer: 1, explanation: '正確答案是 B. 清楚說出病情和小心聆聽指示。' },
+            { id: 'MC_7', type: 'MC', category: '選擇題 7', question: '藥物標籤上通常有哪些資料？（ ）', options: ['A. 只寫病人姓名', 'B. 診所名稱、病人姓名、藥物名稱、服用方法等', 'C. 只寫診所地址', 'D. 只寫配發日期'], answer: 1, explanation: '正確答案是 B. 診所名稱、病人姓名、藥物名稱、服用方法等。' },
+            { id: 'MC_8', type: 'MC', category: '選擇題 8', question: '從藥物標籤可以知道什麼？（ ）', options: ['A. 每天服藥的次數和分量', 'B. 醫生的年齡', 'C. 診所的營業額', 'D. 其他病人的姓名'], answer: 0, explanation: '正確答案是 A. 每天服藥的次數和分量。' },
+            { id: 'MC_9', type: 'MC', category: '選擇題 9', question: '藥物標籤上的「病人姓名」有什麼用處？（ ）', options: ['A. 避免誤服別人的藥物', 'B. 知道診所地址', 'C. 知道藥物價錢', 'D. 知道醫生姓名'], answer: 0, explanation: '正確答案是 A. 避免誤服別人的藥物。' },
+            { id: 'MC_10', type: 'MC', category: '選擇題 10', question: '藥物標籤上的「配發日期」有什麼用處？（ ）', options: ['A. 清楚知道藥物的配發日期', 'B. 知道病人年齡', 'C. 知道藥物顏色', 'D. 知道診所電話'], answer: 0, explanation: '正確答案是 A. 清楚知道藥物的配發日期。' },
+            { id: 'MC_11', type: 'MC', category: '選擇題 11', question: '以下哪一項是正確的服藥方法？（ ）', options: ['A. 用開水送服藥物', 'B. 胡亂更改服用分量', 'C. 停服藥物', 'D. 服用別人的藥物'], answer: 0, explanation: '正確答案是 A. 用開水送服藥物。' },
+            { id: 'MC_12', type: 'MC', category: '選擇題 12', question: '以下哪一項是「不正確」的服藥態度？（ ）', options: ['A. 按時吃藥', 'B. 按醫生指示服藥', 'C. 用開水送服藥物', 'D. 胡亂更改服用分量'], answer: 3, explanation: '正確答案是 D. 胡亂更改服用分量。' },
+            { id: 'MC_13', type: 'MC', category: '選擇題 13', question: '儲存藥物的地方要怎樣？（ ）', options: ['A. 陰涼、乾爽、小孩觸碰不到、太陽或燈光照射不到', 'B. 放在陽光下', 'C. 放在潮濕的地方', 'D. 放在小孩容易拿到的地方'], answer: 0, explanation: '正確答案是 A. 陰涼、乾爽、小孩觸碰不到、太陽或燈光照射不到。' },
+            { id: 'MC_14', type: 'MC', category: '選擇題 14', question: '以下哪一項不是正確的儲存藥物方法？（ ）', options: ['A. 放在陰涼的地方', 'B. 放在乾爽的地方', 'C. 放在太陽照射得到的地方', 'D. 放在小孩觸碰不到的地方'], answer: 2, explanation: '正確答案是 C. 放在太陽照射得到的地方。' },
+            { id: 'MC_15', type: 'MC', category: '選擇題 15', question: '生病時應該怎樣照顧自己才能早日康復？（ ）', options: ['A. 立即求診、定時服藥、多休息、多喝開水', 'B. 不求診，自己買藥', 'C. 不停服藥', 'D. 吃難消化的食物'], answer: 0, explanation: '正確答案是 A. 立即求診、定時服藥、多休息、多喝開水。' },
+            { id: 'MC_16', type: 'MC', category: '選擇題 16', question: '生病時，保持室內空氣怎樣有助康復？（ ）', options: ['A. 保持室內空氣流通', 'B. 把所有窗戶關上', 'C. 不開窗', 'D. 讓空氣不流通'], answer: 0, explanation: '正確答案是 A. 保持室內空氣流通。' },
+            { id: 'MC_17', type: 'MC', category: '選擇題 17', question: '生病時應該吃什麼食物？（ ）', options: ['A. 有營養和容易消化的食物', 'B. 難消化的食物', 'C. 沒有營養的食物', 'D. 只吃零食'], answer: 0, explanation: '正確答案是 A. 有營養和容易消化的食物。' },
+            { id: 'MC_18', type: 'MC', category: '選擇題 18', question: '到診所或醫院要戴什麼，以防止疾病傳播？（ ）', options: ['A. 帽子', 'B. 口罩', 'C. 手套', 'D. 圍巾'], answer: 1, explanation: '正確答案是 B. 口罩。' },
+            { id: 'MC_19', type: 'MC', category: '選擇題 19', question: '如果家人、親戚或朋友生病，你可以怎樣表達關懷？（ ）', options: ['A. 提醒病人吃藥、打電話問候、送上慰問卡', 'B. 不理會他們', 'C. 取笑他們', 'D. 不關心他們'], answer: 0, explanation: '正確答案是 A. 提醒病人吃藥、打電話問候、送上慰問卡。' },
+            { id: 'MC_20', type: 'MC', category: '選擇題 20', question: '別人生病了，我們應該怎樣？（ ）', options: ['A. 表達關懷', 'B. 不理會', 'C. 取笑對方', 'D. 避免接觸'], answer: 0, explanation: '正確答案是 A. 表達關懷。' },
+            { id: 'MC_21', type: 'MC', category: '選擇題 21', question: '西醫主要用什麼替病人檢查身體？（ ）', options: ['A. 聽筒', 'B. 手把脈', 'C. 溫度計', 'D. 血壓計'], answer: 0, explanation: '正確答案是 A. 聽筒。' },
+            { id: 'MC_22', type: 'MC', category: '選擇題 22', question: '中醫主要用什麼替病人檢查身體？（ ）', options: ['A. 聽筒', 'B. 手把脈', 'C. 顯微鏡', 'D. X光'], answer: 1, explanation: '正確答案是 B. 手把脈。' },
+            { id: 'MC_23', type: 'MC', category: '選擇題 23', question: '藥物應該由誰處方？（ ）', options: ['A. 醫生', 'B. 病人自己', 'C. 藥房職員', 'D. 家人'], answer: 0, explanation: '正確答案是 A. 醫生。' },
+            { id: 'MC_24', type: 'MC', category: '選擇題 24', question: '以下哪一項「不可以」從藥物標籤知道？（ ）', options: ['A. 藥物名稱', 'B. 服藥次數和分量', 'C. 醫生的私人電話', 'D. 配發日期'], answer: 2, explanation: '正確答案是 C. 醫生的私人電話。' },
+            { id: 'MC_25', type: 'MC', category: '選擇題 25', question: '服藥時應該用什麼送服藥物？（ ）', options: ['A. 開水', 'B. 汽水', 'C. 果汁', 'D. 牛奶'], answer: 0, explanation: '正確答案是 A. 開水。' },
+            { id: 'MC_26', type: 'MC', category: '選擇題 26', question: '以下哪一項是錯誤的服藥行為？（ ）', options: ['A. 按醫生指示服藥', 'B. 按時吃藥', 'C. 服用別人的藥物', 'D. 用開水送服'], answer: 2, explanation: '正確答案是 C. 服用別人的藥物。' },
+            { id: 'MC_27', type: 'MC', category: '選擇題 27', question: '藥物應該儲存在什麼地方？（ ）', options: ['A. 小孩觸碰不到的地方', 'B. 床邊桌上', 'C. 窗台陽光下', 'D. 浴室潮濕處'], answer: 0, explanation: '正確答案是 A. 小孩觸碰不到的地方。' },
+            { id: 'MC_28', type: 'MC', category: '選擇題 28', question: '生病時多喝什麼有助康復？（ ）', options: ['A. 開水', 'B. 汽水', 'C. 咖啡', 'D. 濃茶'], answer: 0, explanation: '正確答案是 A. 開水。' },
+            { id: 'MC_29', type: 'MC', category: '選擇題 29', question: '以下哪一項不是表達關懷病人的方法？（ ）', options: ['A. 提醒病人吃藥', 'B. 打電話問候', 'C. 送上慰問卡', 'D. 取笑病人'], answer: 3, explanation: '正確答案是 D. 取笑病人。' },
+            { id: 'MC_30', type: 'MC', category: '選擇題 30', question: '吃藥前要注意什麼？（ ）', options: ['A. 看清楚藥物標籤上的資料', 'B. 隨便拿藥吃', 'C. 不看標籤', 'D. 吃別人的藥'], answer: 0, explanation: '正確答案是 A. 看清楚藥物標籤上的資料。' },
+            { id: 'MC_31', type: 'MC', category: '選擇題 31', question: '藥物標籤上的「注意事項」可以告訴我們什麼？（ ）', options: ['A. 藥物的副作用、處理和服用方法', 'B. 診所的營業時間', 'C. 醫生的學歷', 'D. 藥物的價錢'], answer: 0, explanation: '正確答案是 A. 藥物的副作用、處理和服用方法。' },
+            { id: 'MC_32', type: 'MC', category: '選擇題 32', question: '如果覺得藥物沒有即時效果，應該怎樣做？（ ）', options: ['A. 繼續按醫生指示服藥，不要自行停服', 'B. 立刻停服藥物', 'C. 自己增加藥量', 'D. 改吃別人的藥'], answer: 0, explanation: '正確答案是 A. 繼續按醫生指示服藥，不要自行停服。' },
+            { id: 'MC_33', type: 'MC', category: '選擇題 33', question: '以下哪一項是正確的？（ ）', options: ['A. 藥物要放在陰涼乾爽的地方', 'B. 藥物可以放在太陽下', 'C. 藥物可以隨便更改分量', 'D. 可以服用別人的藥物'], answer: 0, explanation: '正確答案是 A. 藥物要放在陰涼乾爽的地方。' },
+            { id: 'MC_34', type: 'MC', category: '選擇題 34', question: '看病時「小心聆聽指示」是什麼意思？（ ）', options: ['A. 仔細聽醫生說服藥方法和注意事項', 'B. 不聽醫生說話', 'C. 只聽一半', 'D. 自己決定怎樣吃藥'], answer: 0, explanation: '正確答案是 A. 仔細聽醫生說服藥方法和注意事項。' },
+            { id: 'MC_35', type: 'MC', category: '選擇題 35', question: '以下哪一項屬於「應該做」的事情？（ ）', options: ['A. 定時吃藥', 'B. 吃成藥', 'C. 吃剩藥', 'D. 只睡覺不吃藥'], answer: 0, explanation: '正確答案是 A. 定時吃藥。' },
+            { id: 'MC_36', type: 'MC', category: '選擇題 36', question: '西醫和中醫使用的藥物有什麼不同？（ ）', options: ['A. 使用不同的藥物治療', 'B. 使用完全相同的藥物', 'C. 都不開藥', 'D. 只開維他命'], answer: 0, explanation: '正確答案是 A. 使用不同的藥物治療。' },
+            { id: 'MC_37', type: 'MC', category: '選擇題 37', question: '藥物標籤上的診所名稱和地址有什麼用處？（ ）', options: ['A. 可以向診所查詢', 'B. 知道病人姓名', 'C. 知道藥物名稱', 'D. 知道服藥次數'], answer: 0, explanation: '正確答案是 A. 可以向診所查詢。' },
+            { id: 'MC_38', type: 'MC', category: '選擇題 38', question: '生病時應該怎樣做才能早日康復？（ ）', options: ['A. 立即求診', 'B. 拖延不看醫生', 'C. 自己亂吃藥', 'D. 完全不休息'], answer: 0, explanation: '正確答案是 A. 立即求診。' },
+            { id: 'MC_39', type: 'MC', category: '選擇題 39', question: '以下哪一項是儲存藥物時要注意的？（ ）', options: ['A. 太陽或燈光照射不到', 'B. 放在燈光下', 'C. 放在潮濕處', 'D. 放在小孩容易拿到的地方'], answer: 0, explanation: '正確答案是 A. 太陽或燈光照射不到。' },
+            { id: 'MC_40', type: 'MC', category: '選擇題 40', question: '提醒病人吃藥屬於什麼行為？（ ）', options: ['A. 表達關懷', 'B. 不關心', 'C. 打擾病人', 'D. 多餘的行為'], answer: 0, explanation: '正確答案是 A. 表達關懷。' },
+
+            // ----------------- 二、填空題（共40題） -----------------
+            { id: 'FITB_1', type: 'FITB', category: '填空題 1', question: '生病時，應該請醫生【填空1】。（ ）', blanksCount: 1, wordBank: ['診治', '批評', '責備', '忽略'], answer: ['診治'], explanation: '正確答案是：診治。' },
+            { id: 'FITB_2', type: 'FITB', category: '填空題 2', question: '生病時，應該定時【填空1】。（ ）', blanksCount: 1, wordBank: ['睡覺', '吃藥', '玩耍', '看電視'], answer: ['吃藥'], explanation: '正確答案是：吃藥。' },
+            { id: 'FITB_3', type: 'FITB', category: '填空題 3', question: '生病時，應該多【填空1】和多喝水。（ ）', blanksCount: 1, wordBank: ['運動', '休息', '工作', '說話'], answer: ['休息'], explanation: '正確答案是：休息。' },
+            { id: 'FITB_4', type: 'FITB', category: '填空題 4', question: '不應該吃在藥房購買的【填空1】。（ ）', blanksCount: 1, wordBank: ['水果', '成藥', '書籍', '衣服'], answer: ['成藥'], explanation: '正確答案是：成藥。' },
+            { id: 'FITB_5', type: 'FITB', category: '填空題 5', question: '不應該吃之前【填空1】的藥物。（ ）', blanksCount: 1, wordBank: ['剩下', '新鮮', '新開', '醫生開'], answer: ['剩下'], explanation: '正確答案是：剩下。' },
+            { id: 'FITB_6', type: 'FITB', category: '填空題 6', question: '不應該只睡一覺，讓身體自然【填空1】。（ ）', blanksCount: 1, wordBank: ['惡化', '康復', '發燒', '咳嗽'], answer: ['康復'], explanation: '正確答案是：康復。' },
+            { id: 'FITB_7', type: 'FITB', category: '填空題 7', question: '看西醫和看中醫都會替病人【填空1】身體。（ ）', blanksCount: 1, wordBank: ['檢查', '忽略', '批評', '傷害'], answer: ['檢查'], explanation: '正確答案是：檢查。' },
+            { id: 'FITB_8', type: 'FITB', category: '填空題 8', question: '西醫和中醫的藥物都由【填空1】處方。（ ）', blanksCount: 1, wordBank: ['病人', '醫生', '家人', '朋友'], answer: ['醫生'], explanation: '正確答案是：醫生。' },
+            { id: 'FITB_9', type: 'FITB', category: '填空題 9', question: '西醫用【填空1】替病人檢查。（ ）', blanksCount: 1, wordBank: ['手', '聽筒', '眼睛', '舌頭'], answer: ['聽筒'], explanation: '正確答案是：聽筒。' },
+            { id: 'FITB_10', type: 'FITB', category: '填空題 10', question: '中醫用【填空1】把脈。（ ）', blanksCount: 1, wordBank: ['聽筒', '手', '溫度計', '顯微鏡'], answer: ['手'], explanation: '正確答案是：手。' },
+            { id: 'FITB_11', type: 'FITB', category: '填空題 11', question: '西醫和中醫使用【填空1】的藥物治療。（ ）', blanksCount: 1, wordBank: ['相同', '不同', '一樣', '沒有'], answer: ['不同'], explanation: '正確答案是：不同。' },
+            { id: 'FITB_12', type: 'FITB', category: '填空題 12', question: '看病時應該清楚說出【填空1】。（ ）', blanksCount: 1, wordBank: ['價錢', '病情', '地址', '姓名'], answer: ['病情'], explanation: '正確答案是：病情。' },
+            { id: 'FITB_13', type: 'FITB', category: '填空題 13', question: '看病時應該小心【填空1】指示。（ ）', blanksCount: 1, wordBank: ['忽略', '聆聽', '反對', '忘記'], answer: ['聆聽'], explanation: '正確答案是：聆聽。' },
+            { id: 'FITB_14', type: 'FITB', category: '填空題 14', question: '藥物標籤上有診所名稱和【填空1】。（ ）', blanksCount: 1, wordBank: ['地址', '價錢', '顏色', '味道'], answer: ['地址'], explanation: '正確答案是：地址。' },
+            { id: 'FITB_15', type: 'FITB', category: '填空題 15', question: '藥物標籤上有病人【填空1】。（ ）', blanksCount: 1, wordBank: ['年齡', '姓名', '身高', '體重'], answer: ['姓名'], explanation: '正確答案是：姓名。' },
+            { id: 'FITB_16', type: 'FITB', category: '填空題 16', question: '藥物標籤上有藥物【填空1】。（ ）', blanksCount: 1, wordBank: ['名稱', '價錢', '顏色', '形狀'], answer: ['名稱'], explanation: '正確答案是：名稱。' },
+            { id: 'FITB_17', type: 'FITB', category: '填空題 17', question: '藥物標籤上有配發【填空1】。（ ）', blanksCount: 1, wordBank: ['價錢', '日期', '顏色', '味道'], answer: ['日期'], explanation: '正確答案是：日期。' },
+            { id: 'FITB_18', type: 'FITB', category: '填空題 18', question: '藥物標籤上有藥物單位【填空1】。（ ）', blanksCount: 1, wordBank: ['價錢', '劑量', '顏色', '形狀'], answer: ['劑量'], explanation: '正確答案是：劑量。' },
+            { id: 'FITB_19', type: 'FITB', category: '填空題 19', question: '藥物標籤上有每天服藥的次數和【填空1】。（ ）', blanksCount: 1, wordBank: ['價錢', '分量', '顏色', '味道'], answer: ['分量'], explanation: '正確答案是：分量。' },
+            { id: 'FITB_20', type: 'FITB', category: '填空題 20', question: '藥物標籤上有【填空1】事項。（ ）', blanksCount: 1, wordBank: ['注意', '忽略', '忘記', '隨便'], answer: ['注意'], explanation: '正確答案是：注意。' },
+            { id: 'FITB_21', type: 'FITB', category: '填空題 21', question: '正確的服藥方法是用【填空1】送服藥物。（ ）', blanksCount: 1, wordBank: ['汽水', '開水', '果汁', '牛奶'], answer: ['開水'], explanation: '正確答案是：開水。' },
+            { id: 'FITB_22', type: 'FITB', category: '填空題 22', question: '正確的服藥方法是【填空1】吃藥。（ ）', blanksCount: 1, wordBank: ['隨便', '按時', '偶爾', '忘記'], answer: ['按時'], explanation: '正確答案是：按時。' },
+            { id: 'FITB_23', type: 'FITB', category: '填空題 23', question: '正確的服藥方法是按醫生【填空1】服藥。（ ）', blanksCount: 1, wordBank: ['指示', '價錢', '意見', '喜好'], answer: ['指示'], explanation: '正確答案是：指示。' },
+            { id: 'FITB_24', type: 'FITB', category: '填空題 24', question: '不正確的做法是胡亂更改服用【填空1】。（ ）', blanksCount: 1, wordBank: ['時間', '分量', '地點', '衣服'], answer: ['分量'], explanation: '正確答案是：分量。' },
+            { id: 'FITB_25', type: 'FITB', category: '填空題 25', question: '不正確的做法是【填空1】藥物。（ ）', blanksCount: 1, wordBank: ['按時服', '停服', '正確服', '小心服'], answer: ['停服'], explanation: '正確答案是：停服。' },
+            { id: 'FITB_26', type: 'FITB', category: '填空題 26', question: '不正確的做法是服用【填空1】的藥物。（ ）', blanksCount: 1, wordBank: ['自己', '別人', '醫生開', '新鮮'], answer: ['別人'], explanation: '正確答案是：別人。' },
+            { id: 'FITB_27', type: 'FITB', category: '填空題 27', question: '儲存藥物的地方要【填空1】。（ ）', blanksCount: 1, wordBank: ['炎熱', '陰涼', '潮濕', '明亮'], answer: ['陰涼'], explanation: '正確答案是：陰涼。' },
+            { id: 'FITB_28', type: 'FITB', category: '填空題 28', question: '儲存藥物的地方要【填空1】。（ ）', blanksCount: 1, wordBank: ['潮濕', '乾爽', '炎熱', '黑暗'], answer: ['乾爽'], explanation: '正確答案是：乾爽。' },
+            { id: 'FITB_29', type: 'FITB', category: '填空題 29', question: '儲存藥物的地方要小孩【填空1】不到。（ ）', blanksCount: 1, wordBank: ['看見', '觸碰', '聽到', '聞到'], answer: ['觸碰'], explanation: '正確答案是：觸碰。' },
+            { id: 'FITB_30', type: 'FITB', category: '填空題 30', question: '儲存藥物的地方要太陽或燈光【填空1】不到。（ ）', blanksCount: 1, wordBank: ['照射', '看見', '聽到', '觸碰'], answer: ['照射'], explanation: '正確答案是：照射。' },
+            { id: 'FITB_31', type: 'FITB', category: '填空題 31', question: '生病時應該立即【填空1】。（ ）', blanksCount: 1, wordBank: ['睡覺', '求診', '玩耍', '吃零食'], answer: ['求診'], explanation: '正確答案是：求診。' },
+            { id: 'FITB_32', type: 'FITB', category: '填空題 32', question: '生病時應該定時【填空1】。（ ）', blanksCount: 1, wordBank: ['服藥', '玩耍', '看電視', '跑步'], answer: ['服藥'], explanation: '正確答案是：服藥。' },
+            { id: 'FITB_33', type: 'FITB', category: '填空題 33', question: '生病時應該保持室內空氣【填空1】。（ ）', blanksCount: 1, wordBank: ['污濁', '流通', '封閉', '悶熱'], answer: ['流通'], explanation: '正確答案是：流通。' },
+            { id: 'FITB_34', type: 'FITB', category: '填空題 34', question: '生病時應該多【填空1】。（ ）', blanksCount: 1, wordBank: ['運動', '休息', '工作', '說話'], answer: ['休息'], explanation: '正確答案是：休息。' },
+            { id: 'FITB_35', type: 'FITB', category: '填空題 35', question: '生病時應該多喝【填空1】。（ ）', blanksCount: 1, wordBank: ['汽水', '開水', '咖啡', '濃茶'], answer: ['開水'], explanation: '正確答案是：開水。' },
+            { id: 'FITB_36', type: 'FITB', category: '填空題 36', question: '生病時應該吃有營養和容易【填空1】的食物。（ ）', blanksCount: 1, wordBank: ['消化', '腐爛', '變壞', '忘記'], answer: ['消化'], explanation: '正確答案是：消化。' },
+            { id: 'FITB_37', type: 'FITB', category: '填空題 37', question: '到診所或醫院要戴【填空1】，防止疾病的傳播。（ ）', blanksCount: 1, wordBank: ['帽子', '口罩', '手套', '圍巾'], answer: ['口罩'], explanation: '正確答案是：口罩。' },
+            { id: 'FITB_38', type: 'FITB', category: '填空題 38', question: '可以【填空1】病人吃藥來表達關懷。（ ）', blanksCount: 1, wordBank: ['忘記', '提醒', '阻止', '嘲笑'], answer: ['提醒'], explanation: '正確答案是：提醒。' },
+            { id: 'FITB_39', type: 'FITB', category: '填空題 39', question: '可以打電話【填空1】來表達關懷。（ ）', blanksCount: 1, wordBank: ['責罵', '問候', '批評', '忽略'], answer: ['問候'], explanation: '正確答案是：問候。' },
+            { id: 'FITB_40', type: 'FITB', category: '填空題 40', question: '可以送上【填空1】卡來表達關懷。（ ）', blanksCount: 1, wordBank: ['批評', '慰問', '責罵', '忽略'], answer: ['慰問'], explanation: '正確答案是：慰問。' },
+
+            // ----------------- 三、是非題（共40題） -----------------
+            { id: 'TF_1', type: 'TF', category: '是非題 1', question: '生病時應該請醫生診治。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_2', type: 'TF', category: '是非題 2', question: '生病時可以自己到藥房買成藥吃。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_3', type: 'TF', category: '是非題 3', question: '生病時應該定時吃藥。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_4', type: 'TF', category: '是非題 4', question: '生病時可以吃之前剩下的藥物。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_5', type: 'TF', category: '是非題 5', question: '生病時應該多休息和多喝水。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_6', type: 'TF', category: '是非題 6', question: '生病時只睡一覺就可以自然康復，不需要看醫生。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_7', type: 'TF', category: '是非題 7', question: '看西醫和看中醫都會替病人檢查身體。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_8', type: 'TF', category: '是非題 8', question: '西醫和中醫使用完全相同的藥物治療。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_9', type: 'TF', category: '是非題 9', question: '西醫用聽筒替病人檢查。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_10', type: 'TF', category: '是非題 10', question: '中醫用手把脈。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_11', type: 'TF', category: '是非題 11', question: '藥物可以由病人自己隨便處方。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_12', type: 'TF', category: '是非題 12', question: '看病時應該清楚說出病情。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_13', type: 'TF', category: '是非題 13', question: '看病時不需要聽醫生的指示。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_14', type: 'TF', category: '是非題 14', question: '藥物標籤上有病人姓名。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_15', type: 'TF', category: '是非題 15', question: '藥物標籤上沒有配發日期。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_16', type: 'TF', category: '是非題 16', question: '從藥物標籤可以知道每天服藥的次數和分量。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_17', type: 'TF', category: '是非題 17', question: '藥物標籤上的病人姓名可以避免誤服別人的藥物。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_18', type: 'TF', category: '是非題 18', question: '正確的服藥方法是用開水送服藥物。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_19', type: 'TF', category: '是非題 19', question: '可以胡亂更改服用藥物的分量。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_20', type: 'TF', category: '是非題 20', question: '應該按時吃藥。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_21', type: 'TF', category: '是非題 21', question: '覺得好一點就可以自行停服藥物。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_22', type: 'TF', category: '是非題 22', question: '可以服用別人的藥物。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_23', type: 'TF', category: '是非題 23', question: '應該按醫生指示服藥。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_24', type: 'TF', category: '是非題 24', question: '藥物應該儲存在陰涼的地方。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_25', type: 'TF', category: '是非題 25', question: '藥物可以放在潮濕的地方。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_26', type: 'TF', category: '是非題 26', question: '藥物應該放在小孩觸碰不到的地方。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_27', type: 'TF', category: '是非題 27', question: '藥物可以放在太陽照射得到的地方。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_28', type: 'TF', category: '是非題 28', question: '生病時應該立即求診。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_29', type: 'TF', category: '是非題 29', question: '生病時應該保持室內空氣流通。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_30', type: 'TF', category: '是非題 30', question: '生病時應該多休息。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_31', type: 'TF', category: '是非題 31', question: '生病時應該多喝開水。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_32', type: 'TF', category: '是非題 32', question: '生病時應該吃有營養和容易消化的食物。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_33', type: 'TF', category: '是非題 33', question: '到診所或醫院不需要戴口罩。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_34', type: 'TF', category: '是非題 34', question: '戴口罩可以防止疾病的傳播。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_35', type: 'TF', category: '是非題 35', question: '可以提醒病人吃藥來表達關懷。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_36', type: 'TF', category: '是非題 36', question: '打電話問候是表達關懷的方法。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_37', type: 'TF', category: '是非題 37', question: '送上慰問卡可以表達關懷。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_38', type: 'TF', category: '是非題 38', question: '別人生病了，我們不需要表達關懷。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 1, explanation: '答案是：✗ 錯誤。' },
+            { id: 'TF_39', type: 'TF', category: '是非題 39', question: '藥物標籤上的診所名稱和地址可以用來向診所查詢。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' },
+            { id: 'TF_40', type: 'TF', category: '是非題 40', question: '藥物標籤上的注意事項可以告訴我們藥物的副作用和服用方法。（ ）', options: ['✓ 正確', '✗ 錯誤'], answer: 0, explanation: '答案是：✓ 正確。' }
+        ];
+
+        /* ====================================================
+           2. STATE MANAGEMENT & AUDIO SYNTHESIS
+        ==================================================== */
+        let currentMode = 'MIXED'; // 'MC', 'FITB', 'TF', 'MIXED'
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let correctAnswersCount = 0;
+        let userResponses = [];
+
+        // FITB temporary state
+        let fitbUserAnswers = [];
+        let fitbActiveBlankIndex = 0;
+
+        // Audio & Speech state
+        let soundEnabled = true;
+        let autoTTSEnabled = true;
+        let audioCtx = null;
+        let synth = window.speechSynthesis;
+        let chineseVoice = null;
+
+        // Load High Score (New key for this topic)
+        let highScore = parseInt(localStorage.getItem('medicine_quiz_v4_highscore') || '0');
+
+        // Initialize Cantonese / Chinese Voice for Text-To-Speech
+        function initVoices() {
+            if (!synth) return;
+            const voices = synth.getVoices();
+            chineseVoice = voices.find(v => v.lang.includes('zh-HK')) || 
+                           voices.find(v => v.lang.includes('zh-TW')) || 
+                           voices.find(v => v.lang.includes('zh-CN')) || 
+                           voices.find(v => v.lang.includes('zh'));
+        }
+
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = initVoices;
+        }
+
+        function speakText(text) {
+            if (!synth) return;
+            synth.cancel();
+
+            const cleanText = text.replace(/【填空\d+】/g, '空白').replace(/（ ）/g, '').replace(/_/g, '');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            
+            if (!chineseVoice) initVoices();
+            if (chineseVoice) utterance.voice = chineseVoice;
+            
+            utterance.rate = 0.9;
+            utterance.pitch = 1.0;
+            
+            synth.speak(utterance);
+        }
+
+        function speakCurrentQuestion() {
+            const q = activeQuestions[currentQuestionIndex];
+            if (!q) return;
+            let textToRead = q.question;
+            if (q.type === 'FITB') {
+                textToRead += "。可選擇的詞語有：" + q.wordBank.join('、');
+            }
+            speakText(textToRead);
+        }
+
+        function toggleAutoTTS() {
+            autoTTSEnabled = !autoTTSEnabled;
+            const status = document.getElementById('auto-tts-status');
+            const icon = document.getElementById('auto-tts-icon');
+            if (autoTTSEnabled) {
+                status.textContent = '開啟';
+                status.className = 'font-bold text-cyber-neon';
+                icon.className = 'fa-solid fa-robot text-cyber-accent';
+                playSound('click');
+            } else {
+                status.textContent = '關閉';
+                status.className = 'font-bold text-slate-500';
+                icon.className = 'fa-solid fa-robot text-slate-500';
+                if (synth) synth.cancel();
+            }
+        }
+
+        /* Sound FX via Web Audio API */
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'correct') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(160, now + 0.1);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'win') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    osc.frequency.setValueAtTime(880, now + 0.3);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                playSound('click');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-red-400';
+            }
+        }
+
+        /* Utility Array Shuffler */
+        function shuffleArray(arr) {
+            const array = [...arr];
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        /* ====================================================
+           3. GAME INIT & NAVIGATION
+        ==================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('high-score').textContent = highScore;
+            initVoices();
+        });
+
+        function goHome() {
+            playSound('click');
+            if (synth) synth.cancel();
+            document.getElementById('start-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+        }
+
+        function selectGameMode(mode) {
+            playSound('click');
+            currentMode = mode;
+
+            let pool = [];
+            if (mode === 'MC') {
+                pool = MASTER_QUESTION_BANK.filter(q => q.type === 'MC');
+            } else if (mode === 'FITB') {
+                pool = MASTER_QUESTION_BANK.filter(q => q.type === 'FITB');
+            } else if (mode === 'TF') {
+                pool = MASTER_QUESTION_BANK.filter(q => q.type === 'TF');
+            } else {
+                pool = [...MASTER_QUESTION_BANK]; // Mixed
+            }
+
+            activeQuestions = shuffleArray(pool).slice(0, 10);
+
+            currentQuestionIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            correctAnswersCount = 0;
+            userResponses = [];
+
+            const modeBadge = document.getElementById('mode-badge');
+            if (mode === 'MC') modeBadge.textContent = '多項選擇題';
+            else if (mode === 'FITB') modeBadge.textContent = '選詞填空題';
+            else if (mode === 'TF') modeBadge.textContent = '是非判斷題';
+            else modeBadge.textContent = '綜合挑戰模式';
+
+            document.getElementById('total-questions').textContent = activeQuestions.length;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('flex');
+
+            updateStatsDisplay();
+            renderCurrentQuestion();
+        }
+
+        function updateStatsDisplay() {
+            document.getElementById('score-text').textContent = score + ' PTS';
+            document.getElementById('current-index').textContent = currentQuestionIndex + 1;
+            const pct = ((currentQuestionIndex) / activeQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = pct + '%';
+        }
+
+        /* ====================================================
+           4. RENDER QUESTION WITH INDIVIDUAL SPEAKER BUTTONS
+        ==================================================== */
+        function renderCurrentQuestion() {
+            const q = activeQuestions[currentQuestionIndex];
+            
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('word-bank-container').classList.add('hidden');
+
+            document.getElementById('question-category').innerHTML = `<i class="fa-solid fa-circle-dot text-[10px]"></i> ${q.category}`;
+
+            const container = document.getElementById('answer-container');
+            container.innerHTML = '';
+
+            if (q.type === 'MC' || q.type === 'TF') {
+                document.getElementById('question-text').textContent = q.question;
+
+                q.options.forEach((opt, idx) => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'flex items-center gap-2';
+
+                    const optBtn = document.createElement('button');
+                    optBtn.className = 'option-btn flex-grow text-left p-4 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber-accent hover:bg-slate-800 text-base md:text-lg font-bold text-slate-200 transition flex items-center justify-between group';
+                    optBtn.onclick = () => selectMCAnswer(idx);
+                    optBtn.innerHTML = `
+                        <span>${opt}</span>
+                        <div class="opt-indicator w-6 h-6 rounded-full border border-slate-600 group-hover:border-cyber-accent flex items-center justify-center text-xs text-transparent">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                    `;
+
+                    const speakOptBtn = document.createElement('button');
+                    speakOptBtn.className = 'speak-btn p-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-400 hover:text-cyber-accent';
+                    speakOptBtn.title = '聽朗讀選項';
+                    speakOptBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        speakText(opt);
+                    };
+                    speakOptBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+
+                    wrapper.appendChild(optBtn);
+                    wrapper.appendChild(speakOptBtn);
+                    container.appendChild(wrapper);
+                });
+
+            } else if (q.type === 'FITB') {
+                fitbUserAnswers = new Array(q.blanksCount).fill('');
+                fitbActiveBlankIndex = 0;
+
+                let formattedQuestion = q.question;
+                for (let i = 0; i < q.blanksCount; i++) {
+                    const placeholder = `【填空${i+1}】`;
+                    const blankHtml = `<span id="fitb-blank-${i}" onclick="setActiveBlank(${i})" class="fitb-blank inline-block px-4 py-1.5 mx-1 min-w-[110px] text-center font-bold text-cyber-accent border-b-4 border-cyber-accent bg-cyan-950/60 rounded-lg cursor-pointer transition hover:bg-cyan-900/80 text-xl">[ 點擊選擇 ]</span>`;
+                    formattedQuestion = formattedQuestion.replace(placeholder, blankHtml);
+                }
+                document.getElementById('question-text').innerHTML = formattedQuestion;
+
+                document.getElementById('word-bank-container').classList.remove('hidden');
+                const wordBankArea = document.getElementById('word-bank-words');
+                wordBankArea.innerHTML = '';
+
+                q.wordBank.forEach((word) => {
+                    const chipWrapper = document.createElement('div');
+                    chipWrapper.className = 'flex items-center gap-1.5';
+
+                    const wordBtn = document.createElement('button');
+                    wordBtn.className = 'big-choice-btn font-black bg-slate-900 border-2 border-slate-700 hover:border-cyber-accent hover:text-cyber-accent text-slate-100 rounded-xl transition active:scale-95 shadow-md flex items-center justify-center';
+                    wordBtn.textContent = word;
+                    wordBtn.onclick = () => fillWordIntoBlank(word);
+
+                    const speakWordBtn = document.createElement('button');
+                    speakWordBtn.className = 'speak-btn p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-400 hover:text-cyber-accent';
+                    speakWordBtn.onclick = (e) => {
+                        e.stopPropagation();
+                        speakText(word);
+                    };
+                    speakWordBtn.innerHTML = '<i class="fa-solid fa-volume-high text-sm"></i>';
+
+                    chipWrapper.appendChild(wordBtn);
+                    chipWrapper.appendChild(speakWordBtn);
+                    wordBankArea.appendChild(chipWrapper);
+                });
+
+                setTimeout(() => setActiveBlank(0), 50);
+            }
+
+            updateStatsDisplay();
+
+            if (autoTTSEnabled) {
+                setTimeout(() => speakCurrentQuestion(), 300);
+            }
+        }
+
+        let selectedOptionIdx = null;
+
+        function selectMCAnswer(idx) {
+            playSound('click');
+            selectedOptionIdx = idx;
+
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach((btn, i) => {
+                const indicator = btn.querySelector('.opt-indicator');
+                if (i === idx) {
+                    btn.className = 'option-btn flex-grow text-left p-4 rounded-xl bg-cyan-950 border-2 border-cyber-accent text-white font-bold text-base md:text-lg transition flex items-center justify-between shadow-[0_0_15px_rgba(0,240,255,0.3)]';
+                    indicator.className = 'opt-indicator w-6 h-6 rounded-full bg-cyber-accent text-slate-950 font-bold flex items-center justify-center text-xs';
+                } else {
+                    btn.className = 'option-btn flex-grow text-left p-4 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-cyber-accent hover:bg-slate-800 text-base md:text-lg font-bold text-slate-200 transition flex items-center justify-between group';
+                    indicator.className = 'opt-indicator w-6 h-6 rounded-full border border-slate-600 group-hover:border-cyber-accent flex items-center justify-center text-xs text-transparent';
+                }
+            });
+        }
+
+        function setActiveBlank(index) {
+            playSound('click');
+            fitbActiveBlankIndex = index;
+            const blanks = document.querySelectorAll('.fitb-blank');
+            blanks.forEach((b, idx) => {
+                if (idx === index) {
+                    b.classList.add('border-cyber-neon', 'bg-emerald-950/80', 'ring-2', 'ring-cyber-neon');
+                } else {
+                    b.classList.remove('border-cyber-neon', 'bg-emerald-950/80', 'ring-2', 'ring-cyber-neon');
+                }
+            });
+        }
+
+        function fillWordIntoBlank(word) {
+            playSound('click');
+            fitbUserAnswers[fitbActiveBlankIndex] = word;
+            const targetBlank = document.getElementById(`fitb-blank-${fitbActiveBlankIndex}`);
+            if (targetBlank) {
+                targetBlank.textContent = word;
+            }
+
+            const q = activeQuestions[currentQuestionIndex];
+            for (let i = 0; i < q.blanksCount; i++) {
+                if (!fitbUserAnswers[i]) {
+                    setActiveBlank(i);
+                    break;
+                }
+            }
+        }
+
+        /* ====================================================
+           5. ANSWER CHECKING & FEEDBACK
+        ==================================================== */
+        function checkAnswer() {
+            const q = activeQuestions[currentQuestionIndex];
+            let isCorrect = false;
+            let userAnsFormatted = '';
+            let correctAnsFormatted = '';
+
+            if (q.type === 'MC' || q.type === 'TF') {
+                if (selectedOptionIdx === null) {
+                    alert('請先選擇一個答案！');
+                    return;
+                }
+                isCorrect = (selectedOptionIdx === q.answer);
+                userAnsFormatted = q.options[selectedOptionIdx];
+                correctAnsFormatted = q.options[q.answer];
+
+            } else if (q.type === 'FITB') {
+                if (fitbUserAnswers.some(a => a === '')) {
+                    alert('請填滿所有空格！');
+                    return;
+                }
+                isCorrect = fitbUserAnswers.every((ans, idx) => ans === q.answer[idx]);
+                userAnsFormatted = fitbUserAnswers.join(' / ');
+                correctAnsFormatted = q.answer.join(' / ');
+            }
+
+            userResponses.push({
+                question: q.question,
+                category: q.category,
+                isCorrect: isCorrect,
+                userAnswer: userAnsFormatted,
+                correctAnswer: correctAnsFormatted,
+                explanation: q.explanation
+            });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDetail = document.getElementById('feedback-detail');
+
+            feedbackBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                playSound('correct');
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+                correctAnswersCount++;
+                score += 10 + (streak > 1 ? (streak - 1) * 2 : 0);
+
+                feedbackBox.className = 'mt-6 p-4 rounded-xl bg-emerald-950/80 border border-cyber-neon text-emerald-200';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-cyber-neon"></i>';
+                feedbackTitle.className = 'font-bold text-base mb-1 text-cyber-neon';
+                feedbackTitle.textContent = `答對了！ ${streak > 1 ? `(連勝 x${streak})` : ''}`;
+
+            } else {
+                playSound('wrong');
+                streak = 0;
+
+                feedbackBox.className = 'mt-6 p-4 rounded-xl bg-red-950/80 border border-red-500 text-red-200';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-400"></i>';
+                feedbackTitle.className = 'font-bold text-base mb-1 text-red-400';
+                feedbackTitle.textContent = '答錯了！';
+            }
+
+            feedbackDetail.innerHTML = `<strong>正確答案：</strong>${correctAnsFormatted}<br><strong>筆記重點：</strong>${q.explanation}`;
+
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('next-btn').classList.remove('hidden');
+
+            const optionBtns = document.querySelectorAll('.option-btn');
+            optionBtns.forEach(btn => btn.onclick = null);
+
+            selectedOptionIdx = null;
+            updateStatsDisplay();
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (synth) synth.cancel();
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < activeQuestions.length) {
+                renderCurrentQuestion();
+            } else {
+                showResultsScreen();
+            }
+        }
+
+        /* ====================================================
+           6. END OF GAME - SHOW ONLY WRONG QUESTIONS
+        ==================================================== */
+        function showResultsScreen() {
+            playSound('win');
+            if (synth) synth.cancel();
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('medicine_quiz_v4_highscore', highScore);
+                document.getElementById('high-score').textContent = highScore;
+            }
+
+            document.getElementById('progress-bar').style.width = '100%';
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const total = activeQuestions.length;
+            const accuracy = Math.round((correctAnswersCount / total) * 100);
+
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-accuracy').textContent = accuracy + '%';
+            document.getElementById('final-streak').textContent = maxStreak;
+            document.getElementById('final-correct').textContent = `${correctAnswersCount}/${total}`;
+
+            const wrongResponses = userResponses.filter(r => !r.isCorrect);
+
+            const perfectBadge = document.getElementById('perfect-badge-container');
+            const mistakeBadge = document.getElementById('mistake-badge-container');
+            const wrongSection = document.getElementById('wrong-questions-section');
+            const wrongList = document.getElementById('wrong-questions-list');
+
+            wrongList.innerHTML = '';
+
+            if (wrongResponses.length === 0) {
+                perfectBadge.classList.remove('hidden');
+                mistakeBadge.classList.add('hidden');
+                wrongSection.classList.add('hidden');
+            } else {
+                perfectBadge.classList.add('hidden');
+                mistakeBadge.classList.remove('hidden');
+                wrongSection.classList.remove('hidden');
+
+                wrongResponses.forEach((item, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-4 rounded-xl bg-red-950/40 border border-red-800/60 text-sm space-y-2';
+                    
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between font-bold text-red-400">
+                            <span><i class="fa-solid fa-circle-xmark"></i> 錯題 ${idx + 1}：[${item.category}]</span>
+                            <button onclick="speakText('${item.question.replace(/'/g, "\\'")}。正確答案是：${item.correctAnswer.replace(/'/g, "\\'")}')" class="speak-btn text-cyber-accent text-base">
+                                <i class="fa-solid fa-volume-high"></i> 聽解答
+                            </button>
+                        </div>
+                        <p class="text-white font-bold text-base leading-relaxed">${item.question}</p>
+                        <div class="text-xs space-y-1">
+                            <p class="text-red-300">你的回答：${item.userAnswer}</p>
+                            <p class="text-cyber-neon font-bold">正確答案：${item.correctAnswer}</p>
+                        </div>
+                        <p class="text-slate-300 text-xs italic bg-slate-900/60 p-2 rounded border border-slate-800">溫習重點：${item.explanation}</p>
+                    `;
+                    wrongList.appendChild(card);
+                });
+            }
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            selectGameMode(currentMode);
+        }
+    </script>
+</body>
+</html>
